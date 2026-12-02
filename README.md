@@ -26,14 +26,17 @@ This app is for budget-conscious travelers, such as students, young professional
 
 ## Current Features (Implemented)
 - **Find a destination ("Where can I go?")**: budget slider, number-of-nights input, optional travel month and vibe filters
-- **Ranked results table**: matching destinations with estimated total, money left over, a "budget used" progress bar, best months, and an in-season flag
+- **Destination cards**: matching destinations shown as photo cards with the estimated total, money left over, a "budget used" progress bar, vibe tags, best months, and an in-season badge
+- **Comparison table**: all matches in a sortable table, alongside summary tiles for how many destinations fit, the top pick, and the cheapest trip
 - **Sorting options**: best use of budget, cheapest first, or best season first
-- **Top pick summary**: a message showing how many destinations fit and the best match, or tips for adjusting the search when nothing fits
+- **Helpful empty state**: when nothing fits, the app suggests what to change (budget, trip length, travel style, or filters)
 - **Estimate a trip ("What will this cost?")**: pick a destination and number of nights to see the total cost, cost per day, and best time to visit
 - **Cost breakdown chart and table**: estimated cost by category (flight, lodging, food, activities) with each category's share of the total
-- **Travel style**: Budget / Mid-range / Comfort dropdown in the sidebar that multiplies hotel and food costs by 0.6× / 1.0× / 1.6×
+- **Travel style**: Budget / Mid-range / Comfort choice in the sidebar that multiplies hotel and food costs by 0.6× / 1.0× / 1.6×
 - **"How is this calculated?" section**: shows the formula step by step with the actual numbers for the selected trip
 - **Destination data**: 26 curated destinations with flight, hotel, food, and activity costs, best months, and vibes
+- **Destination photos**: every destination has a photo, shown on the result cards and the cost estimate page (credits in `images/CREDITS.md`)
+- **Custom design**: photo header banner, destination cards with hover effects, summary stat tiles, a custom color theme and fonts (`.streamlit/config.toml`), and a layout that also works on phones
 
 ## Planned Features (Final Version)
 - **Supabase database**: move destination data into a `destinations` table and add `trips` and `expenses` tables
@@ -60,7 +63,9 @@ Live price APIs, booking, and maps.
 |------|---------|
 | `app.py` | The Streamlit app: layout, input widgets, and outputs |
 | `budget.py` | Cost calculations: travel style multipliers, cost breakdown, and destination search |
-| `destinations.py` | The curated destination cost data |
+| `destinations.py` | The curated destination cost data, with a photo and photo credit for each place |
+| `images/` | Destination photos from Wikimedia Commons, plus `CREDITS.md` with photographers and licenses |
+| `.streamlit/config.toml` | The app's color theme and fonts |
 | `requirements.txt` | Python packages needed to run the app |
 
 ## Running the App Locally
